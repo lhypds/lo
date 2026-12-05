@@ -144,7 +144,9 @@ const SIZES = [TINY, SMALL, LARGE, TALL];
 // out tile by tile in HomePage — so the list stands by what each card is a
 // reading of rather than by when it happens to arrive on the grid. The four
 // squares of here come first: the time, the sky, the ground and the button on it.
-// Then the four about what is around you — who is near, what has been posted
+// What is in force follows them, and what is on the air straight after it — the
+// same neighbours they are on the grid, where the wireless takes the square the
+// warnings leave wherever they are not drawn. Then the four about what is around you — who is near, what has been posted
 // near, where to eat and where the coffee is — which is why what is in force
 // changes places with who is around inside the opening block: that puts the
 // people card at the block's edge, where the other three can stand beside it
@@ -157,6 +159,7 @@ export const CARDS = [
   { id: "map", label: "map.title", min: TINY, max: TINY },
   { id: "mark", label: "mark.button", own: true, fixed: true, min: TINY, max: TINY },
   { id: "warnings", label: "warnings.title", min: TINY, max: TINY },
+  { id: "radio", label: "radio.title", min: TINY, max: TINY },
   { id: "people", label: "people.nearby", own: true, min: TINY, max: TINY },
   { id: "posts", label: "posts.nearby", own: true, min: TINY },
   { id: "food", label: "food.title", min: TINY },
@@ -166,7 +169,6 @@ export const CARDS = [
   { id: "nearby", label: "news.title", min: TINY },
   { id: "events", label: "events.title", off: true, min: TINY },
   { id: "trends", label: "trends.title", off: true, min: TINY },
-  { id: "radio", label: "radio.title", min: TINY, max: TINY },
   { id: "direction", label: "direction.title", own: true, off: true, min: TINY, max: TINY },
 ];
 
