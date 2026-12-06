@@ -1,5 +1,6 @@
 import i18n from "./i18n/index.js";
 import { tellHost } from "./utils/host.js";
+import { track } from "./track.js";
 
 // One way in, wherever lo is running: the token its session was opened with,
 // kept here and presented as `Authorization: Bearer` on every request after.
@@ -193,6 +194,14 @@ function shared(feed, coords, answer) {
   });
 }
 
+// Reports an action to usage tracking once its request has succeeded; the
+// answer passes through untouched.
+const tracked = (promise, action, info) =>
+  promise.then((result) => {
+    track(action, info);
+    return result;
+  });
+
 export const getSession = () => request("/api/session");
 // The first of the two steps signing in is asked in: whether the name is an
 // account, and whether it has a password yet. Nobody is signed in by it — what
@@ -201,9 +210,16 @@ export const getSession = () => request("/api/session");
 export const checkUsername = (username) =>
   request("/api/username", { method: "POST", body: JSON.stringify({ username }) });
 export const login = (username, password) =>
-  request("/api/login", { method: "POST", body: JSON.stringify({ username, password }) }).then(keepSession);
+  tracked(
+    request("/api/login", { method: "POST", body: JSON.stringify({ username, password }) }).then(keepSession),
+    "login",
+    { method: "password" },
+  );
 export const createUser = (username, password) =>
-  request("/api/users", { method: "POST", body: JSON.stringify({ username, password }) }).then(keepSession);
+  tracked(
+    request("/api/users", { method: "POST", body: JSON.stringify({ username, password }) }).then(keepSession),
+    "signup",
+  );
 // `finally` rather than `then`: a sign-out the server never heard is still a
 // sign-out here, and a token kept past it would be the one thing left signed in.
 export const logout = () => request("/api/logout", { method: "POST" }).finally(dropSession);
@@ -211,7 +227,9 @@ export const logout = () => request("/api/logout", { method: "POST" }).finally(d
 // of the link that was followed, traded for the session the password would have
 // opened. The same answer as login, because it is the same session.
 export const loginWithKey = (key) =>
-  request("/api/link", { method: "POST", body: JSON.stringify({ key }) }).then(keepSession);
+  tracked(request("/api/link", { method: "POST", body: JSON.stringify({ key }) }).then(keepSession), "login", {
+    method: "key",
+  });
 export const getMe = () => request("/api/me");
 // The whole profile every time, which is what makes an emptied field a cleared
 // one rather than an untouched one.
@@ -284,7 +302,7 @@ export const getUser = (username) => request(`/api/users/${encodeURIComponent(us
 // and both answer with the two figures and the state the button should be
 // showing — so the row of them under a name never has to be asked for again.
 export const followUser = (username) =>
-  request(`/api/users/${encodeURIComponent(username)}/follow`, { method: "PUT" });
+  tracked(request(`/api/users/${encodeURIComponent(username)}/follow`, { method: "PUT" }), "follow_user");
 export const unfollowUser = (username) =>
   request(`/api/users/${encodeURIComponent(username)}/follow`, { method: "DELETE" });
 // The names behind the figures, one list each: asked for when a sheet is opened
@@ -391,12 +409,15 @@ export const getPosts = (coords) =>
 // of it read, so the unread figure comes back with it.
 export const getPost = (postId) => request(`/api/posts/${encodeURIComponent(postId)}`);
 export const createPost = (post) =>
-  request(`/api/posts?lang=${i18n.language || "en"}`, { method: "POST", body: JSON.stringify(post) });
+  tracked(
+    request(`/api/posts?lang=${i18n.language || "en"}`, { method: "POST", body: JSON.stringify(post) }),
+    "create_post",
+  );
 // The words and the photo only — a post stays where and when it was left, so
 // there is no language to answer in and no place to look up again.
 export const updatePost = (postId, post) =>
   request(`/api/posts/${postId}`, { method: "PATCH", body: JSON.stringify(post) });
-export const deletePost = (postId) => request(`/api/posts/${postId}`, { method: "DELETE" });
+export const deletePost = (postId) => tracked(request(`/api/posts/${postId}`, { method: "DELETE" }), "delete_post");
 
 // What has been said back about one post, and saying something yourself. The
 // second answers with the row *and* the figure it has just changed: the sheet
@@ -408,7 +429,10 @@ export const deletePost = (postId) => request(`/api/posts/${postId}`, { method: 
 // anywhere, letters and remarks alike, for the dot in the top bar.
 export const getComments = (postId) => request(`/api/posts/${postId}/comments`);
 export const addComment = (postId, body) =>
-  request(`/api/posts/${postId}/comments`, { method: "POST", body: JSON.stringify({ body }) });
+  tracked(
+    request(`/api/posts/${postId}/comments`, { method: "POST", body: JSON.stringify({ body }) }),
+    "add_comment",
+  );
 
 // The same column under an OpenStreetMap venue. Its id is `type/number`; kept as
 // two path pieces so the slash is structure rather than an encoded character a
@@ -433,16 +457,22 @@ export const getMessages = () => request("/api/messages");
 export const getConversation = (username, options = {}) =>
   request(`/api/messages/${encodeURIComponent(username)}`, options);
 export const sendMessage = (username, body) =>
-  request(`/api/messages/${encodeURIComponent(username)}`, {
-    method: "POST",
-    body: JSON.stringify({ body }),
-  });
+  tracked(
+    request(`/api/messages/${encodeURIComponent(username)}`, {
+      method: "POST",
+      body: JSON.stringify({ body }),
+    }),
+    "send_message",
+  );
 export const deleteConversation = (username) =>
   request(`/api/messages/${encodeURIComponent(username)}`, { method: "DELETE" });
 
 export const getMarks = (limit) => request(limit ? `/api/marks?limit=${limit}` : "/api/marks");
 export const createMark = (mark) =>
-  request(`/api/marks?lang=${i18n.language || "en"}`, { method: "POST", body: JSON.stringify(mark) });
+  tracked(
+    request(`/api/marks?lang=${i18n.language || "en"}`, { method: "POST", body: JSON.stringify(mark) }),
+    "create_mark",
+  );
 // A marks.json read back in, merged with the list the account is already keeping
 // rather than put over it (see mergeMarks on the server). The file's own text is
 // the body, said to be text so that it arrives under that endpoint's limit
