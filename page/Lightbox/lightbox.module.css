@@ -1,0 +1,54 @@
+/* The hero shot as the page shows it: a button, so the keyboard can open it
+   too, drawn as nothing but the picture. The figure's own rule sizes the img. */
+.opener {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 28px;
+  cursor: zoom-in;
+}
+
+.opener:focus-visible {
+  outline: 2px solid var(--lo-accent);
+  outline-offset: 2px;
+}
+
+/* The same picture at the size of the window: the page greyed out behind it,
+   the shot centred at whatever size fits. This sits on <body>, outside the
+   page, so the page's tokens are out of reach here — the colour is literal. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.6);
+  cursor: zoom-out;
+  outline: none;
+}
+
+.image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 28px;
+}
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 16px;
+  }
+
+  .opener,
+  .image {
+    border-radius: 22px;
+  }
+}

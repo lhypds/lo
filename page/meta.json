@@ -1,0 +1,23 @@
+{
+  "name": "lo",
+  "seo": {
+    "blurb": "where you are, and everything that follows",
+    "title": "lo — where you are, right now: place, time, weather, news and map",
+    "description": "lo answers one question — where are you? — and fills in the rest from there: the name of the place, the time it keeps, the sky overhead, what is happening nearby, the radio playing here, what this ground looked like decades ago, and a map you can mark. It runs in the browser, and on Even Realities G2 smart glasses.",
+    "category": "BrowserApplication",
+    "os": "Web, Glasses",
+    "keywords": "location dashboard, where am i, local weather, local news, local radio, old photographs, nearby places, coordinates, saved places, map, self hosted, smart glasses, Even Realities G2, heads-up display"
+  },
+  "repositories": [
+    {
+      "github": "https://github.com/lhypds/lo",
+      "online": "https://lo.gcc3.com",
+      "download": ""
+    },
+    {
+      "github": "https://github.com/lhypds/lo-even",
+      "online": "",
+      "download": ""
+    }
+  ]
+}

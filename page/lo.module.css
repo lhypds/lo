@@ -1,0 +1,399 @@
+/* lo — a page about standing somewhere. Black for the fix and everything read
+   off it, the map printed in greys behind it, so the page reads as one sheet
+   of paper. */
+.page {
+  --lo-ink: #000000;
+  --lo-ground: #ffffff;
+  --lo-accent: #0479b4;
+  /* Drawn on --lo-ink, where dark ink would vanish. */
+  --lo-on-ink: #ffffff;
+  --lo-on-ink-muted: #9a9a9a;
+  --lo-on-ink-hairline: #333333;
+  /* Solid accent buttons need somewhere to go on hover. */
+  --lo-hover: #036090;
+  --lo-muted: #6e6e6e;
+  --lo-hairline: #e0e0e0;
+  --lo-wash: #ecf8fd;
+  --lo-tint: #d9f0fb;
+
+  /* The three greys the sample map is drawn in, kept here with the rest of
+     the palette rather than inside the SVG that uses them. */
+  --lo-street: #dcdcdc;
+  --lo-park: #ededed;
+  --lo-river: #cccccc;
+
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--landing-gutter) 40px;
+  box-sizing: border-box;
+  color: var(--lo-ink);
+  /* The app's tint washes the top of the page and fades into the ground,
+     like the coloured panel on its card in /apps. */
+  background:
+    linear-gradient(180deg, var(--lo-tint) 0, var(--lo-ground) 560px) no-repeat,
+    var(--lo-ground);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 0 0 0;
+  font-size: 13px;
+}
+
+.home {
+  color: var(--lo-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--lo-accent);
+}
+
+.home:hover {
+  background: var(--lo-wash);
+}
+
+.crumb {
+  color: var(--lo-muted);
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  /* Top, not centre: the screenshot column is much taller than the text, and
+     centring would drop the title below where every other page starts. */
+  align-items: start;
+  padding: 64px 0 50px 0;
+  border-bottom: 1px solid var(--lo-hairline);
+}
+
+/* The shot is a wide grid of cards; it reads at any size, so the text keeps
+   its own column rather than being squeezed beside a picture. */
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--lo-hairline);
+  border-radius: 28px;
+}
+
+.wordmark {
+  margin: 0;
+  font-family: var(--font-project-title);
+  font-size: 68px;
+  font-weight: 700;
+  letter-spacing: var(--font-project-title-spacing);
+  line-height: 1;
+}
+
+.tagline {
+  margin: 18px 0 0 0;
+  max-width: 24em;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-heading);
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 16px 0 0 0;
+  max-width: 42em;
+  font-size: 15px;
+  color: var(--lo-muted);
+}
+
+.actions {
+  /* One width for every button — the widest label's — rather than each
+     taking the width of its own text. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: max-content;
+  max-width: 100%;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--lo-ink);
+  border-radius: 980px;
+}
+
+.primary {
+  background: var(--lo-accent);
+  border-color: var(--lo-accent);
+  color: #ffffff;
+}
+
+.primary:hover {
+  background: var(--lo-hover);
+  border-color: var(--lo-hover);
+}
+
+.secondary {
+  background: var(--lo-ground);
+  color: var(--lo-ink);
+}
+
+.secondary:hover {
+  background: var(--lo-ink);
+  color: var(--lo-ground);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--lo-accent);
+  outline-offset: 2px;
+}
+
+/* Sections */
+.section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--lo-hairline);
+}
+
+/* For a section that already closes with a rule of its own. */
+.sectionFlush {
+  padding: 44px 0;
+}
+
+.label {
+  margin: 0 0 22px 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+  color: var(--lo-ink);
+}
+
+.sectionLede {
+  margin: 0 0 22px 0;
+  max-width: 42em;
+  font-size: 15px;
+  color: var(--lo-muted);
+}
+
+/* Readings */
+.readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: 28px;
+}
+
+/* The reading icons, sized to sit on the name's own line. */
+.icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 9px;
+  vertical-align: -3px;
+}
+
+.readingName {
+  margin: 0 0 8px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--lo-accent);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+}
+
+.readingBody {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lo-muted);
+}
+
+/* A paragraph and the list that goes with it, side by side */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+}
+
+.splitBody {
+  margin: 0;
+  color: var(--lo-muted);
+}
+
+.splitList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splitList li {
+  padding: 6px 0 6px 18px;
+  border-top: 1px solid var(--lo-hairline);
+  font-size: 14px;
+  position: relative;
+}
+
+.splitList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  background: var(--lo-accent);
+  border-radius: 50%;
+}
+
+/* Glasses: the words on one side, one page of the lenses on the other. The
+   frame is drawn in black on nothing — on the glasses it is light on whatever
+   is in front of you — so it sits on the page with no border of its own. */
+.glasses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.glassesText {
+  display: grid;
+  gap: 18px;
+}
+
+.glassesShot {
+  margin: 0;
+}
+
+/* Never wider than the display it shows, so its one-pixel lines are never
+   asked to be more than two. */
+.glassesShot img {
+  display: block;
+  width: 100%;
+  max-width: 576px;
+  height: auto;
+}
+
+/* Sources */
+.sources {
+  border-top: 1px solid var(--lo-hairline);
+}
+
+.source {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--lo-hairline);
+}
+
+.sourceName {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
+}
+
+.sourceBody {
+  font-size: 14px;
+  color: var(--lo-muted);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 28px;
+  font-size: 13px;
+  color: var(--lo-muted);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footerLinks a {
+  color: var(--lo-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--lo-hairline);
+}
+
+.footerLinks a:hover {
+  border-color: var(--lo-accent);
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 36px 0 32px 0;
+  }
+
+  /* Like the hero: a picture beside text wants more room than this. */
+  .glasses {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .shot img {
+    border-radius: 22px;
+  }
+
+  .wordmark {
+    font-size: 48px;
+  }
+
+  .tagline {
+    font-size: 20px;
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .source {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
+/* Everything below the top bar keeps to a 1080px column; the bar itself
+   stays with the window edges. */
+.hero,
+.section,
+.sectionFlush,
+.footer {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Buttons at a shared width need more room than a phone has; below
+   that they stack instead of squeezing, and stay equal. */
+@media (max-width: 600px) {
+  .actions {
+    grid-auto-flow: row;
+  }
+}
+
+/* Colour beyond the button: section headings carry the accent, and selected text is marked in the tint. */
+.label { color: var(--lo-accent); }
+.page ::selection { background: var(--lo-tint); }
